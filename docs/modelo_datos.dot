@@ -1,0 +1,84 @@
+digraph modelo_datos {
+  graph [rankdir=LR, splines=spline, nodesep=0.5, ranksep=1.3, bgcolor="white", pad=0.4,
+         label=<<b>Modelo de datos · Aplicación de música (Proyecto Integrador, Etapa 1)</b><br/><font point-size="10">PK = llave primaria · FK = llave foránea · 1 ── N = uno a muchos</font>>,
+         labelloc=t, fontname="Helvetica", fontsize=16];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#555555", arrowhead=crow, arrowtail=tee, dir=both];
+
+  usuarios [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e79"><font color="white"><b>USUARIOS</b></font></td></tr>
+    <tr><td align="left" port="pk"><b>PK</b> id_usuario INTEGER</td></tr>
+    <tr><td align="left">nombre TEXT</td></tr>
+    <tr><td align="left">correo TEXT UNIQUE</td></tr>
+    <tr><td align="left">contrasena_hash TEXT</td></tr>
+    <tr><td align="left">fecha_nacimiento DATE</td></tr>
+    <tr><td align="left">fecha_registro TEXT</td></tr>
+  </table>>];
+
+  artistas [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e79"><font color="white"><b>ARTISTAS</b></font></td></tr>
+    <tr><td align="left" port="pk"><b>PK</b> id_artista INTEGER</td></tr>
+    <tr><td align="left">nombre TEXT UNIQUE</td></tr>
+    <tr><td align="left">genero TEXT</td></tr>
+  </table>>];
+
+  albumes [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e79"><font color="white"><b>ALBUMES</b></font></td></tr>
+    <tr><td align="left" port="pk"><b>PK</b> id_album INTEGER</td></tr>
+    <tr><td align="left" port="fk"><b>FK</b> id_artista INTEGER</td></tr>
+    <tr><td align="left">nombre TEXT</td></tr>
+    <tr><td align="left">sello TEXT</td></tr>
+    <tr><td align="left">fecha_lanzamiento DATE</td></tr>
+  </table>>];
+
+  pistas [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e79"><font color="white"><b>PISTAS</b></font></td></tr>
+    <tr><td align="left" port="pk"><b>PK</b> id_pista INTEGER</td></tr>
+    <tr><td align="left" port="fk"><b>FK</b> id_album INTEGER</td></tr>
+    <tr><td align="left">nombre TEXT</td></tr>
+    <tr><td align="left">duracion INTEGER (seg)</td></tr>
+    <tr><td align="left">ruta TEXT UNIQUE</td></tr>
+    <tr><td align="left">compositores, productor TEXT</td></tr>
+    <tr><td align="left">anio, mes INTEGER</td></tr>
+    <tr><td align="left">racha_semanas, posicion_max INTEGER</td></tr>
+    <tr><td align="left">estado_lista TEXT</td></tr>
+  </table>>];
+
+  listas [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#2e7d32"><font color="white"><b>LISTAS_REPRODUCCION</b></font></td></tr>
+    <tr><td align="left" port="pk"><b>PK</b> id_lista INTEGER</td></tr>
+    <tr><td align="left" port="fk"><b>FK</b> id_usuario INTEGER</td></tr>
+    <tr><td align="left">nombre TEXT</td></tr>
+    <tr><td align="left">es_favoritos INTEGER (0/1)</td></tr>
+    <tr><td align="left">fecha_creacion TEXT</td></tr>
+  </table>>];
+
+  lista_pista [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#b26a00"><font color="white"><b>LISTA_PISTA</b></font></td></tr>
+    <tr><td align="left" port="fk1"><b>PK, FK</b> id_lista INTEGER</td></tr>
+    <tr><td align="left" port="fk2"><b>PK, FK</b> id_pista INTEGER</td></tr>
+    <tr><td align="left">orden INTEGER</td></tr>
+  </table>>];
+
+  seguidores [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#b26a00"><font color="white"><b>SEGUIDORES</b></font></td></tr>
+    <tr><td align="left" port="fk1"><b>PK, FK</b> id_usuario INTEGER</td></tr>
+    <tr><td align="left" port="fk2"><b>PK, FK</b> id_artista INTEGER</td></tr>
+    <tr><td align="left">desde TEXT</td></tr>
+  </table>>];
+
+  usuarios -> listas       [label="crea  1 : N"];
+  listas -> lista_pista [label="contiene  1 : N"];
+  pistas -> lista_pista [label="aparece en  1 : N"];
+  albumes -> pistas       [label="incluye  1 : N"];
+  artistas -> albumes      [label="publica  1 : N"];
+  usuarios -> seguidores  [label="sigue  1 : N"];
+  artistas -> seguidores  [label="es seguido  1 : N"];
+}
