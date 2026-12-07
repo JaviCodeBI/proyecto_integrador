@@ -3,14 +3,14 @@ Etapa 2 · Reproductor de música con interfaz gráfica.
 
 Bibliotecas requeridas (inciso a / b):
     * tkinter / tkinter.filedialog -> interfaz gráfica y diálogo para elegir la carpeta de música
-    * pygame.mixer                 -> cargar y reproducir el audio
+    * pygame.mixer                 -> cargar y reproducir el audio. en este caso utilizamos pygame-ce por la version de python (3.14.0) que se tiene instalada y aún no hay una verisión oficial. 
     * os                           -> listar los archivos de audio de la carpeta elegida
 
 Ejecutar:   python main.py --gui        (o:  python -m reproductor.gui  con PYTHONPATH=src)
 """
 from __future__ import annotations
 
-# ------------------------------------------------------------------ b) importaciones
+#  b) importaciones
 import os                                        # recorrer carpetas y armar rutas
 import tkinter as tk                             # ventana y controles
 from tkinter import filedialog                   # diálogo "Abrir carpeta"

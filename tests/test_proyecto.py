@@ -4,7 +4,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-import pytest
+import pytest  # type: ignore[import-not-found]
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -88,7 +88,7 @@ def test_normalizar_y_distancia():
 def r(tmp_path):
     con = inicializar(tmp_path / "prueba.db")
     rep = Reproductor(con)
-    rep.iniciar_sesion("ana@demo.mx", "Ana2026!")
+    rep.iniciar_sesion("javi@demo.mx", "Javi2026!")
     yield rep
     con.close()
 
@@ -107,7 +107,7 @@ def test_integridad_referencial(r):
 
 def test_login_incorrecto(r):
     with pytest.raises(ErrorApp):
-        r.iniciar_sesion("ana@demo.mx", "mala")
+        r.iniciar_sesion("javi@demo.mx", "mala")
 
 
 def test_cu1_registrar_y_duplicado(r):
@@ -135,7 +135,7 @@ def test_cu3_cu6_listas_y_favoritos_persisten(r, tmp_path):
     with pytest.raises(ErrorApp):
         r.agregar_a_lista("Mi lista", ids[0])
     otro = Reproductor(r.con)                       # nueva sesión: se recarga desde la BD
-    otro.iniciar_sesion("ana@demo.mx", "Ana2026!")
+    otro.iniciar_sesion("javi@demo.mx", "Javi2026!")
     assert [c.id for c in otro.listas["Mi lista"]] == [ids[2], ids[0], ids[1]]
     assert [c.id for c in otro.favoritos()] == [ids[0]]
     with pytest.raises(ErrorApp):

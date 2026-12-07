@@ -221,9 +221,9 @@ def cargar_catalogo(con: sqlite3.Connection, ruta_csv: str | Path = RUTA_CATALOG
 
 
 USUARIOS_DEMO = [
-    ("Ana López", "ana@demo.mx", "Ana2026!", "1998-04-12"),
-    ("Bruno Díaz", "bruno@demo.mx", "Bruno2026!", "2001-09-30"),
-    ("Carla Ruiz", "carla@demo.mx", "Carla2026!", "1995-01-05"),
+    ("Javier Alvarado", "javi@demo.mx", "Javi2026!", "1998-04-12"),
+    ("Josue Andrade", "josue@demo.mx", "Josue2026!", "2001-09-30"),
+    ("Hector Aguirre", "hector@demo.mx", "Hector2026!", "1995-01-05"),
 ]
 
 
@@ -236,9 +236,9 @@ def cargar_datos_demo(con: sqlite3.Connection) -> None:
     for (id_u,) in cur.execute("SELECT id_usuario FROM usuarios").fetchall():
         cur.execute("""INSERT OR IGNORE INTO listas_reproduccion (id_usuario, nombre, es_favoritos)
                        VALUES (?, 'Favoritos', 1)""", (id_u,))
-    seguir = {"ana@demo.mx": ["The Beatles", "Nirvana", "Radiohead"],
-              "bruno@demo.mx": ["Dr. Dre", "The Notorious B.I.G.", "Missy Elliott"],
-              "carla@demo.mx": ["Aretha Franklin", "The Beatles"]}
+    seguir = {"javi@demo.mx": ["The Beatles", "Nirvana", "Radiohead"],
+              "josue@demo.mx": ["Dr. Dre", "The Notorious B.I.G.", "Missy Elliott"],
+              "hector@demo.mx": ["Aretha Franklin", "The Beatles"]}
     for correo, artistas in seguir.items():
         for a in artistas:
             cur.execute("""INSERT OR IGNORE INTO seguidores (id_usuario, id_artista)

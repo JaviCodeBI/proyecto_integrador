@@ -1,5 +1,5 @@
 pandas>=2.0
-pygame>=2.1
+pygame-ce
 mutagen>=1.45
 matplotlib>=3.7
 jupyter
