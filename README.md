@@ -55,7 +55,7 @@ python -m pytest -q            # pruebas
 jupyter notebook notebooks/    # cuadernos de limpieza, base de datos e IA
 ```
 
-Usuarios de prueba: `ana@demo.mx / Ana2026!`, `bruno@demo.mx / Bruno2026!`, `carla@demo.mx / Carla2026!`.
+Usuarios de prueba: `javi@demo.mx / Javi2026!`, `josue@demo.mx / Josue2026!`, `hector@demo.mx / Hector2026!`.
 Para reconstruir la base desde cero, borra `data/musica.db` (o ejecuta el cuaderno 02).
 
 ## Requisitos de la etapa → dónde se cumplen
@@ -130,6 +130,3 @@ La lista de reproducción usa la `ListaEnlazada` y el historial la `Pila` de la 
 | 2.3 | ε-greedy (refuerzo) | Aprende la preferencia simulada: 81 % de escuchas completas frente a 30 % al azar |
 
 Con solo 150 canciones, las exactitudes son orientativas: el objetivo es mostrar cómo funciona cada algoritmo.
-
-## Etapa 2 · Video y GitHub
-Consulta `docs/guia_github_y_video.md`: pasos para publicar el repositorio y un guion de 5 minutos.
