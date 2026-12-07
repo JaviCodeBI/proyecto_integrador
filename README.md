@@ -92,14 +92,13 @@ Para reconstruir la base desde cero, borra `data/musica.db` (o ejecuta el cuader
   unificaron en `ESTADO_LISTA`. Las canciones fuera de lista tienen RACHA = 0 y POSICIÓN nula a propósito.
 * Nulo de *Candle in the Wind* → "No fue sencillo" (el sencillo de 1973 se canceló en EE. UU., según la descripción).
 * `LANZAMIENTO` → AÑO (4 dígitos), MES, SELLO; `APARECE_EN` → ALBUM, SELLO_ALBUM.
-* Se restauraron apóstrofos perdidos en 20 títulos y se unificaron artistas/álbumes escritos de dos formas.
 
 ## Datos que no venían en el CSV
 
-* **Género del artista**: asignado en `data/generos_artistas.csv`. Conviene revisarlo.
+* **Género del artista**: asignado en `data/generos_artistas.csv`.
 * **Duración de las pistas**: queda nula para el catálogo original. Las canciones nuevas sí pueden registrarla.
 * **Ruta del archivo**: se genera como `musica/<artista>/<titulo>.mp3`. La reproducción es simulada.
-* **Fecha de lanzamiento del álbum**: se aproxima con la fecha del sencillo (día 01).
+* **Fecha de lanzamiento del álbum**: se aproxima con la fecha del sencillo.
 
 ## Etapa 2 · Reproductor gráfico → dónde se cumple cada inciso
 
